@@ -70,7 +70,7 @@ Checked on Fygo OS 1.2.1010 on 2026-11-25. Details in [TESTING.md](TESTING.md).
 - [x] The settings screen in App Center calls `config_callback` with the `wizard_*` variables and saves correctly. Fygo OS does not restart the app, so the change applies after a manual restart.
 - [x] Upgrade through Manual Install over an installed version re-creates the containers and keeps metrics, dashboards, settings and the password.
 - [x] Uninstall with "Delete them" selected removes metrics, dashboards and settings. The first version used a switch, which reached the script as `false` even when it was on; it is now a select with the values `keep` / `delete`.
-- [ ] Fygo OS review accepts the host access listed in [PERMISSIONS.md](PERMISSIONS.md).
+- [x] Fygo OS review accepts the host access listed in [PERMISSIONS.md](PERMISSIONS.md). The FygoOS team confirmed by email on 2026-12-01 that the permissions and mounts are acceptable for submission, as long as the full Compose file and the reason for each mount stay in the submission materials.
 
 ## Roadmap
 
@@ -81,7 +81,11 @@ Checked on Fygo OS 1.2.1010 on 2026-11-25. Details in [TESTING.md](TESTING.md).
 
 ## Submitting
 
-Submission goes through the FygoOS developer platform. Have these ready:
+The package has to be signed first. The developer certificate comes from the FygoOS Developer Center, which the FygoOS team expects to open by mid December 2026. Until then, build with `--nosign` for local testing.
+
+Once signed, either reply to the developer program email thread with the `.fpk`, or use the Developer Center submission workflow when it is available. The public docs name `app-review@fygo.io`, but the FygoOS team said on 2026-12-01 not to use that address yet.
+
+Have these ready:
 - `fygo-monitor.fpk`
 - Short intro and main use cases (use the top of this README)
 - Screenshots of the real dashboard on a running NAS

@@ -142,6 +142,20 @@ Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/fygo-monitor`, `TRIM_PKGVAR=/vo
 | Settings change in App Center (retention 15 to 30 days) | Saved: `settings.env` and the retention file both show 30. Password field left empty kept the password. |
 | Does Fygo OS restart the app after a settings change? | No. Prometheus kept running with 15d until the app was restarted, then showed 30d. The settings screen already tells the user to restart. |
 
+### 2026-12-01: answers from the FygoOS team
+
+| Question | Answer |
+|---|---|
+| Is the host access in PERMISSIONS.md acceptable? | Yes, acceptable for submission. Keep the full Compose file, the permissions and the reason for each mount in the submission. |
+| Empty app folders and the system user left after uninstall | Expected behavior for now, not a bug. |
+| Developer certificate | Developer Center expected within two weeks. Keep using `--nosign` for local testing. |
+| How to submit | Reply to the developer program email thread with the signed `.fpk`, or wait for the Developer Center workflow. Not `app-review@fygo.io` for now. |
+| Is there a variable for the Docker data path? | Not answered directly. They pointed at the documented path variables, which include `TRIM_APPDEST_VOL` (the storage volume the app is installed on). See the note below. |
+
+Not answered yet: the uninstall switch arriving as `false`, the `appcenter-cli install-fpk` crash, and the `start` status label after a reboot.
+
+`TRIM_APPDEST_VOL` does not replace the read-only `/` mount in cAdvisor. Docker's data lives on the volume picked in the Docker app, which does not have to be the volume the app is installed on, so `${TRIM_APPDEST_VOL}/docker` is only right on a single-volume NAS. Not tested on the VM: whether the variable is set when Fygo OS runs `docker compose create`, and what it contains.
+
 ### Still open
 
 - [x] "Load (1m) per core" shows a value in Grafana (screenshot taken 2026-11-26).
@@ -149,3 +163,4 @@ Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/fygo-monitor`, `TRIM_PKGVAR=/vo
 - [ ] Look at the ZFS panel in Grafana (the queries behind it return data).
 - [ ] `appcenter-cli list` shows the app as `start`, not `running`, since the first reboot. Check what the web UI shows.
 - [ ] Signed build, once the developer certificate exists.
+- [ ] Print `TRIM_APPDEST_VOL` during an install on the VM and check it against Docker's `data-root`.
