@@ -7,7 +7,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": {
     "from": "now-6h",
@@ -34,17 +34,20 @@
   },
   "panels": [
     {
-      "id": 1,
-      "type": "row",
-      "title": "Overview",
-      "collapsed": false,
+      "id": 100,
+      "type": "text",
+      "title": "",
+      "transparent": true,
       "gridPos": {
         "x": 0,
         "y": 0,
         "w": 24,
-        "h": 1
+        "h": 2
       },
-      "panels": []
+      "options": {
+        "mode": "html",
+        "content": "<div style=\"display:flex;align-items:baseline;gap:12px;padding:6px 2px;border-bottom:2px solid #1E59CD\"><span style=\"font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#F8FAFC\">Fygo Monitor</span><span style=\"font-size:13px;color:#94A3B8\">NAS health at a glance</span><span style=\"margin-left:auto;font-size:12px;color:#94A3B8\">by <span style=\"color:#5B8DEF;font-weight:600\">CDAA Tech</span></span></div>"
+      }
     },
     {
       "id": 2,
@@ -56,8 +59,8 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 1,
-        "w": 4,
+        "y": 2,
+        "w": 5,
         "h": 4
       },
       "targets": [
@@ -67,28 +70,58 @@
             "uid": "fygo-prometheus"
           },
           "expr": "time() - node_boot_time_seconds{instance=\"$instance\"}",
-          "refId": "A"
+          "refId": "A",
+          "range": true
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "s"
+          "unit": "dtdurations",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5B8DEF",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "text": {
+          "valueSize": 40
+        }
+      }
     },
     {
       "id": 3,
       "title": "CPU busy",
-      "type": "gauge",
+      "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "fygo-prometheus"
       },
       "gridPos": {
-        "x": 4,
-        "y": 1,
+        "x": 5,
+        "y": 2,
         "w": 5,
         "h": 4
       },
@@ -99,7 +132,8 @@
             "uid": "fygo-prometheus"
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\",instance=\"$instance\"}[5m])))",
-          "refId": "A"
+          "refId": "A",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -111,35 +145,54 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5B8DEF",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#F59E0B",
                 "value": 75
               },
               {
-                "color": "red",
+                "color": "#EF4444",
                 "value": 90
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "text": {
+          "valueSize": 40
+        }
+      }
     },
     {
       "id": 4,
       "title": "Memory used",
-      "type": "gauge",
+      "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "fygo-prometheus"
       },
       "gridPos": {
-        "x": 9,
-        "y": 1,
+        "x": 10,
+        "y": 2,
         "w": 5,
         "h": 4
       },
@@ -150,7 +203,8 @@
             "uid": "fygo-prometheus"
           },
           "expr": "100 * (1 - node_memory_MemAvailable_bytes{instance=\"$instance\"} / node_memory_MemTotal_bytes{instance=\"$instance\"})",
-          "refId": "A"
+          "refId": "A",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -162,35 +216,54 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5B8DEF",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#F59E0B",
                 "value": 75
               },
               {
-                "color": "red",
+                "color": "#EF4444",
                 "value": 90
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "text": {
+          "valueSize": 40
+        }
+      }
     },
     {
       "id": 5,
       "title": "Fullest volume",
-      "type": "gauge",
+      "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "fygo-prometheus"
       },
       "gridPos": {
-        "x": 14,
-        "y": 1,
+        "x": 15,
+        "y": 2,
         "w": 5,
         "h": 4
       },
@@ -201,7 +274,8 @@
             "uid": "fygo-prometheus"
           },
           "expr": "max(100 * (1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"}))",
-          "refId": "A"
+          "refId": "A",
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -213,23 +287,42 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5B8DEF",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#F59E0B",
                 "value": 75
               },
               {
-                "color": "red",
+                "color": "#EF4444",
                 "value": 90
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "text": {
+          "valueSize": 40
+        }
+      }
     },
     {
       "id": 6,
@@ -240,9 +333,9 @@
         "uid": "fygo-prometheus"
       },
       "gridPos": {
-        "x": 19,
-        "y": 1,
-        "w": 5,
+        "x": 20,
+        "y": 2,
+        "w": 4,
         "h": 4
       },
       "targets": [
@@ -252,16 +345,53 @@
             "uid": "fygo-prometheus"
           },
           "expr": "node_load1{instance=\"$instance\"} / scalar(count(node_cpu_seconds_total{mode=\"idle\",instance=\"$instance\"}))",
-          "refId": "A"
+          "refId": "A",
+          "range": true
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5B8DEF",
+                "value": null
+              },
+              {
+                "color": "#F59E0B",
+                "value": 1
+              },
+              {
+                "color": "#EF4444",
+                "value": 2
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "text": {
+          "valueSize": 40
+        }
+      }
     },
     {
       "id": 7,
@@ -270,11 +400,15 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 5,
+        "y": 6,
         "w": 24,
         "h": 1
       },
-      "panels": []
+      "panels": [],
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "options": {}
     },
     {
       "id": 8,
@@ -286,7 +420,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 6,
+        "y": 7,
         "w": 12,
         "h": 8
       },
@@ -303,17 +437,136 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percentunit",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "user"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5B8DEF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "system"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1E59CD"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iowait"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F59E0B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "steal"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#94A3B8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "softirq"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "irq"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64748B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "nice"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CBD5E1"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },
@@ -327,7 +580,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 6,
+        "y": 7,
         "w": 12,
         "h": 8
       },
@@ -362,17 +615,90 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "used"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5B8DEF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cache"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#38BDF8"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#94A3B8"
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },
@@ -383,11 +709,15 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 15,
         "w": 24,
         "h": 1
       },
-      "panels": []
+      "panels": [],
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "options": {}
     },
     {
       "id": 11,
@@ -399,7 +729,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 16,
         "w": 12,
         "h": 8
       },
@@ -423,23 +753,31 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#5B8DEF",
                 "value": null
               },
               {
-                "color": "orange",
+                "color": "#F59E0B",
                 "value": 75
               },
               {
-                "color": "red",
+                "color": "#EF4444",
                 "value": 90
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "displayMode": "basic",
+        "orientation": "horizontal",
+        "showUnfilled": true,
+        "valueMode": "color"
+      }
     },
     {
       "id": 12,
@@ -451,7 +789,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 15,
+        "y": 16,
         "w": 12,
         "h": 8
       },
@@ -477,17 +815,30 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Bps"
+          "unit": "Bps",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
         "overrides": []
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },
@@ -501,7 +852,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 23,
+        "y": 24,
         "w": 12,
         "h": 8
       },
@@ -518,17 +869,30 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percentunit",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
         "overrides": []
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       },
       "description": "Share of time each disk was busy with I/O."
@@ -543,7 +907,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 23,
+        "y": 24,
         "w": 12,
         "h": 8
       },
@@ -569,17 +933,75 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ARC size"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5B8DEF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ARC max"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#94A3B8"
+                }
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 0
+              },
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    6,
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       },
       "description": "Empty when no ZFS pool is in use."
@@ -591,11 +1013,15 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 32,
         "w": 24,
         "h": 1
       },
-      "panels": []
+      "panels": [],
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "options": {}
     },
     {
       "id": 16,
@@ -607,7 +1033,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 33,
         "w": 24,
         "h": 8
       },
@@ -633,17 +1059,30 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "Bps"
+          "unit": "Bps",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
         "overrides": []
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },
@@ -654,11 +1093,15 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 40,
+        "y": 41,
         "w": 24,
         "h": 1
       },
-      "panels": []
+      "panels": [],
+      "fieldConfig": {
+        "defaults": {}
+      },
+      "options": {}
     },
     {
       "id": 18,
@@ -670,7 +1113,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 41,
+        "y": 42,
         "w": 12,
         "h": 8
       },
@@ -687,17 +1130,30 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percentunit"
+          "unit": "percentunit",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
         "overrides": []
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },
@@ -711,7 +1167,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 41,
+        "y": 42,
         "w": 12,
         "h": 8
       },
@@ -728,17 +1184,30 @@
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "bytes"
+          "unit": "bytes",
+          "color": {
+            "mode": "shades",
+            "fixedColor": "#5B8DEF"
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "lineInterpolation": "smooth"
+          }
         },
         "overrides": []
       },
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "multi"
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     }
