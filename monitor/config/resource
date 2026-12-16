@@ -2,7 +2,7 @@
   "docker-project": {
     "projects": [
       {
-        "name": "fygo-monitor",
+        "name": "nas-pulse",
         "path": "docker"
       }
     ]

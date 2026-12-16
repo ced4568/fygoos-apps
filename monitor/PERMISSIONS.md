@@ -1,4 +1,4 @@
-# Fygo Monitor: host access and permissions
+# NAS Pulse: host access and permissions
 
 For the FygoOS app review team. This lists every piece of host-level access the app asks for, why, and what was tried to reduce it.
 
@@ -24,7 +24,7 @@ The lifecycle scripts in `cmd/` run as the package user and never call Docker.
 Source of truth: `app/docker/docker-compose.yaml`. Copied here as shipped.
 
 ```yaml
-# Fygo Monitor stack
+# NAS Pulse stack
 # Variables:
 #   TRIM_SERVICE_PORT, TRIM_PKGVAR, TRIM_APPDEST, TRIM_UID, TRIM_GID -> provided by Fygo OS
 #
@@ -37,12 +37,12 @@ Source of truth: `app/docker/docker-compose.yaml`. Copied here as shipped.
 # cmd/common (render_env) writes them. A settings change applies on the next app restart.
 # Image tags are pinned (last bumped 2026-11-24). Check for newer stable releases before each release.
 
-name: fygo-monitor
+name: nas-pulse
 
 services:
   prometheus:
     image: prom/prometheus:v3.16.0
-    container_name: fygo-monitor-prometheus
+    container_name: nas-pulse-prometheus
     restart: unless-stopped
     user: "${TRIM_UID}:${TRIM_GID}"
     entrypoint: ["/bin/sh", "-c"]
@@ -51,10 +51,10 @@ services:
         exec /bin/prometheus
         --config.file=/etc/prometheus/prometheus.yml
         --storage.tsdb.path=/prometheus
-        --storage.tsdb.retention.time="$$(cat /etc/fygo-monitor/retention 2>/dev/null || echo 15d)"
+        --storage.tsdb.retention.time="$$(cat /etc/nas-pulse/retention 2>/dev/null || echo 15d)"
         --web.enable-lifecycle
     volumes:
-      - "${TRIM_PKGVAR}/settings:/etc/fygo-monitor:ro"
+      - "${TRIM_PKGVAR}/settings:/etc/nas-pulse:ro"
       - "${TRIM_APPDEST}/docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
       - "${TRIM_PKGVAR}/prometheus:/prometheus"
     networks: [monitor]
@@ -62,11 +62,11 @@ services:
 
   node-exporter:
     image: prom/node-exporter:v1.13.1
-    container_name: fygo-monitor-node-exporter
+    container_name: nas-pulse-node-exporter
     restart: unless-stopped
     # No pid: host. Tested 2026-11-24: identical metrics without it (see PERMISSIONS.md).
     # Host networking so the network panel shows the real NAS ports, not the container's eth0.
-    # The metrics port listens only on the fygo-monitor bridge address, not on the LAN.
+    # The metrics port listens only on the nas-pulse bridge address, not on the LAN.
     network_mode: host
     depends_on: [prometheus]   # the bridge address must exist before node-exporter binds to it
     command:
@@ -80,7 +80,7 @@ services:
 
   cadvisor:
     image: ghcr.io/google/cadvisor:v0.61.1
-    container_name: fygo-monitor-cadvisor
+    container_name: nas-pulse-cadvisor
     restart: unless-stopped
     # Not privileged, no /dev/kmsg. Tested 2026-11-24: only OOM event counts are lost
     # (see PERMISSIONS.md).
@@ -94,7 +94,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        if [ "$$(cat /etc/fygo-monitor/container-metrics 2>/dev/null)" != "true" ]; then
+        if [ "$$(cat /etc/nas-pulse/container-metrics 2>/dev/null)" != "true" ]; then
           echo "Container metrics are off. Turn them on in the app settings, then restart the app."
           exec sleep infinity
         fi
@@ -105,7 +105,7 @@ services:
     healthcheck:
       disable: true   # the image's check would mark the sleeping container unhealthy
     volumes:
-      - "${TRIM_PKGVAR}/settings:/etc/fygo-monitor:ro"
+      - "${TRIM_PKGVAR}/settings:/etc/nas-pulse:ro"
       - "/:/rootfs:ro,rslave"
       - "/var/run:/var/run:ro"
       - "/sys:/sys:ro"
@@ -113,7 +113,7 @@ services:
 
   grafana:
     image: grafana/grafana:13.3.1
-    container_name: fygo-monitor-grafana
+    container_name: nas-pulse-grafana
     restart: unless-stopped
     user: "${TRIM_UID}:${TRIM_GID}"
     depends_on: [prometheus]
@@ -124,7 +124,7 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        f=/etc/fygo-monitor-secrets/grafana-admin-password
+        f=/etc/nas-pulse-secrets/grafana-admin-password
         if [ -f /var/lib/grafana/grafana.db ] && [ -s "$$f" ]; then
           grafana cli --homepath /usr/share/grafana admin reset-admin-password --password-from-stdin < "$$f" >/dev/null 2>&1 \
             || echo "Could not apply the saved admin password."
@@ -134,22 +134,22 @@ services:
       - "${TRIM_SERVICE_PORT}:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD__FILE: /etc/fygo-monitor-secrets/grafana-admin-password
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /etc/nas-pulse-secrets/grafana-admin-password
       GF_SECURITY_ALLOW_EMBEDDING: "true"     # required: Fygo opens the app in an iframe
       GF_ANALYTICS_REPORTING_ENABLED: "false"
       GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_USERS_ALLOW_SIGN_UP: "false"
-      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana-dashboards/fygo-nas-overview.json
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana-dashboards/nas-pulse-overview.json
     volumes:
       - "${TRIM_PKGVAR}/grafana:/var/lib/grafana"
-      - "${TRIM_PKGVAR}/secrets:/etc/fygo-monitor-secrets:ro"
+      - "${TRIM_PKGVAR}/secrets:/etc/nas-pulse-secrets:ro"
       - "${TRIM_APPDEST}/docker/grafana/provisioning:/etc/grafana/provisioning:ro"
       - "${TRIM_APPDEST}/docker/grafana/dashboards:/var/lib/grafana-dashboards:ro"
     networks: [monitor]
 
 networks:
   monitor:
-    name: fygo-monitor
+    name: nas-pulse
     # ponytail: fixed subnet so node-exporter has a known address to bind to. If it collides
     # with an existing Docker network, change it here, in node-exporter's listen address
     # and in prometheus.yml.
@@ -183,7 +183,7 @@ This is why three services override `entrypoint` with a short shell script. Each
 | Mount | `$TRIM_APPDEST/docker/prometheus/prometheus.yml` read-only | Scrape config shipped in the package |
 | Mount | `$TRIM_PKGVAR/prometheus` read-write | Metric storage |
 | Mount | `$TRIM_PKGVAR/settings` read-only | Retention setting |
-| Ports | none published | Reached only by Grafana on the private `fygo-monitor` network |
+| Ports | none published | Reached only by Grafana on the private `nas-pulse` network |
 | Capabilities | Docker defaults, none added | |
 
 ### Grafana
@@ -210,7 +210,7 @@ The start script applies the saved admin password with `grafana cli admin reset-
 | Listen address | `172.31.213.1:9100` only | The app's own bridge gateway. Not reachable from the LAN or on loopback |
 | Capabilities | Docker defaults, none added | |
 
-Why host networking: on a bridge network node-exporter can only count traffic on its own container interface. Host networking is the only way it can read the NAS network ports. It opens no ports on the LAN: the metrics endpoint binds to the gateway address of the app's private bridge (`fygo-monitor`, fixed subnet `172.31.213.0/28`), where only Prometheus reaches it. The process still runs as `nobody` with no added capabilities, so it cannot change network settings or sniff traffic.
+Why host networking: on a bridge network node-exporter can only count traffic on its own container interface. Host networking is the only way it can read the NAS network ports. It opens no ports on the LAN: the metrics endpoint binds to the gateway address of the app's private bridge (`nas-pulse`, fixed subnet `172.31.213.0/28`), where only Prometheus reaches it. The process still runs as `nobody` with no added capabilities, so it cannot change network settings or sniff traffic.
 
 Alternative tested: staying on the bridge network. Rejected, because the network panel then shows only the container's `eth0`.
 

@@ -6,7 +6,7 @@ Apps for the [FygoOS](https://fygonas.com) App Center by Chase Dumphord. Each to
 
 | App | Folder | Status | Description |
 |---|---|---|---|
-| Fygo Monitor | [monitor/](monitor/) | v0.1.0, in testing (not yet submitted) | Prometheus + Grafana monitoring with a ready-made NAS dashboard: CPU, memory, volumes, disk I/O, ZFS, network and optional Docker container metrics. |
+| NAS Pulse | [monitor/](monitor/) | v0.1.0, in testing | Prometheus + Grafana monitoring with a ready-made NAS dashboard: CPU, memory, volumes, disk I/O, ZFS, network and optional Docker container metrics. |
 
 ## Build
 

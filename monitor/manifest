@@ -1,6 +1,6 @@
-appname=fygo-monitor
+appname=nas-pulse
 version=0.1.0
-display_name=Fygo Monitor
+display_name=NAS Pulse
 desc=Prometheus and Grafana monitoring for your NAS. Ships with a ready-made dashboard for CPU, memory, disks, ZFS, network and (optionally) Docker containers. Works on first launch with no setup.
 source=thirdparty
 platform=all
@@ -10,7 +10,7 @@ distributor=CDAA Tech
 distributor_url=https://cdaatech.com
 os_min_version=1.0.0
 desktop_uidir=ui
-desktop_applaunchname=fygo-monitor.main
+desktop_applaunchname=nas-pulse.main
 service_port=3300
 checkport=true
 ctl_stop=true

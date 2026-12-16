@@ -1,4 +1,4 @@
-# Fygo Monitor
+# NAS Pulse
 
 Prometheus + Grafana monitoring packaged as a Fygo OS app. Install it, open it from the desktop, and a NAS dashboard is already there: CPU, memory, volumes, disk I/O, ZFS ARC, network, and optionally Docker containers.
 
@@ -42,7 +42,7 @@ Metrics and Grafana data live in `$TRIM_PKGVAR`. Uninstall keeps them unless the
 1. Snapshot the VM before activating the license (the license is tied to the NAS ID).
 2. Create a storage volume, then open the Docker app and pick that volume. Docker does not start before this.
 3. Install fygopack on your workstation, then from the repo root run `./scripts/validate.sh monitor` and `fygopack build --directory monitor`.
-4. Copy the .fpk to the NAS and install with `appcenter-cli install-fpk fygo-monitor.fpk --env test.env`, where test.env contains:
+4. Copy the .fpk to the NAS and install with `appcenter-cli install-fpk nas-pulse.fpk --env test.env`, where test.env contains:
    ```
    wizard_grafana_password=changeme123
    wizard_retention_days=15
@@ -86,7 +86,7 @@ The package has to be signed first. The developer certificate comes from the Fyg
 Once signed, either reply to the developer program email thread with the `.fpk`, or use the Developer Center submission workflow when it is available. The public docs name `app-review@fygo.io`, but the FygoOS team said on 2026-12-01 not to use that address yet.
 
 Have these ready:
-- `fygo-monitor.fpk`
+- `nas-pulse.fpk`
 - Short intro and main use cases (use the top of this README)
 - Screenshots of the real dashboard on a running NAS
 - Publisher: Chase Dumphord, chasedumphord.com, contact email

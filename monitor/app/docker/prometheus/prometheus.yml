@@ -9,10 +9,10 @@ scrape_configs:
 
   - job_name: node
     static_configs:
-      # node-exporter uses host networking and listens on the fygo-monitor bridge gateway.
+      # node-exporter uses host networking and listens on the nas-pulse bridge gateway.
       - targets: ["172.31.213.1:9100"]
         labels:
-          instance: fygo-nas
+          instance: nas
 
   # Only resolves when the "containers" profile is enabled.
   # When cAdvisor is off this target shows as down in Prometheus, which is harmless.

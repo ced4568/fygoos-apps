@@ -1,4 +1,4 @@
-# Fygo Monitor: test log
+# NAS Pulse: test log
 
 Newest first. FygoOS device results go here once the test VM is up.
 
@@ -39,23 +39,23 @@ Also smoke-tested earlier the same day: Prometheus v3.16.0 and Grafana 13.3.1 st
 Environment: FygoOS 1.2.1010 (Debian 12, kernel 6.18.18-trim) in a Proxmox VM, 4 vCPU, 4 GB RAM.
 Storage volume `/vol1`: Btrfs on RAID 5 over three 8 GB disks. Docker 28.5.2, Compose v2.40.3,
 overlay2, cgroup v2, AppArmor. Package built unsigned (`fygopack build --nosign`) and installed
-with `appcenter-cli install-fpk fygo-monitor.fpk --env test.env`.
+with `appcenter-cli install-fpk nas-pulse.fpk --env test.env`.
 
 ### How FygoOS really drives an app (observed, not from the docs)
 
 | Step | What happens |
 |---|---|
 | Before anything | Docker does not start until the user picks a data volume in the Docker app. Docker's data then lives at `<volume>/docker` (here `/vol1/docker`), not `/var/lib/docker`. |
-| `cmd/install_init` | Runs as the package user (`fygo-monitor`). None of the app directories exist yet, and the script cannot create them. |
-| Unpack, then Compose | FygoOS runs `docker compose -f <app>/docker/docker-compose.yaml -p fygo-monitor create` as root. Compose gets the `TRIM_*` variables (including `TRIM_UID`, `TRIM_GID`, `TRIM_PKGVAR`, `TRIM_APPDEST`, `TRIM_SERVICE_PORT`). |
+| `cmd/install_init` | Runs as the package user (`nas-pulse`). None of the app directories exist yet, and the script cannot create them. |
+| Unpack, then Compose | FygoOS runs `docker compose -f <app>/docker/docker-compose.yaml -p nas-pulse create` as root. Compose gets the `TRIM_*` variables (including `TRIM_UID`, `TRIM_GID`, `TRIM_PKGVAR`, `TRIM_APPDEST`, `TRIM_SERVICE_PORT`). |
 | `cmd/install_callback` | Runs after the containers already exist. The wizard answers arrive as `wizard_*` variables. |
 | Start / stop | `docker compose start` and `docker compose stop`. Containers are never re-created. |
 | `cmd/main` | Not called during install, start or stop in these runs. |
-| Uninstall | Only possible from the web UI (`appcenter-cli uninstall` answers "please uninstall it from Web UI"). FygoOS removes the containers and the `fygo-monitor` network itself. |
+| Uninstall | Only possible from the web UI (`appcenter-cli uninstall` answers "please uninstall it from Web UI"). FygoOS removes the containers and the `nas-pulse` network itself. |
 | Upgrade | `appcenter-cli install-fpk` with a higher version answers "is installed" and changes nothing. Needs the web UI. |
 
-Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/fygo-monitor`, `TRIM_PKGVAR=/vol1/@appdata/fygo-monitor`,
-`TRIM_PKGETC=/vol1/@appconf/fygo-monitor`. The package user is not in the `docker` group.
+Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/nas-pulse`, `TRIM_PKGVAR=/vol1/@appdata/nas-pulse`,
+`TRIM_PKGETC=/vol1/@appconf/nas-pulse`. The package user is not in the `docker` group.
 
 ### Bugs found and fixed
 
@@ -82,7 +82,7 @@ Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/fygo-monitor`, `TRIM_PKGVAR=/vo
 | Port 9100 exposure | Listens only on `172.31.213.1`. Refused from the VM's LAN address and from another machine. |
 | Data ownership | Prometheus and Grafana run as `999:991` (the package user); data directories are owned by it. |
 | Memory with container metrics on | Grafana 395 MiB, Prometheus 52 MiB, cAdvisor 52 MiB, node-exporter 14 MiB. |
-| Uninstall keeping data (web UI) | Containers and network removed. Data, settings and the `fygo-monitor` system user stay. |
+| Uninstall keeping data (web UI) | Containers and network removed. Data, settings and the `nas-pulse` system user stay. |
 | Reinstall over kept data | Works, but the old Grafana database keeps its old admin password; the new wizard password is ignored. Open issue. |
 
 ### Second round, same day (web UI)
@@ -129,7 +129,7 @@ Paths on this VM: `TRIM_APPDEST=/vol1/@appcenter/fygo-monitor`, `TRIM_PKGVAR=/vo
 |---|---|
 | Old uninstall switch | Bug. Reached `uninstall_callback` as `wizard_delete_data=false` on every UI uninstall, including one where the user confirmed it was on. Replaced by a select, `wizard_data_action` with `keep` / `delete`. |
 | Uninstall with "Delete them" (web UI) | Pass. Both `uninstall_init` and `uninstall_callback` received `wizard_data_action=delete`. Metrics, Grafana data, settings and the password file are gone. |
-| What Fygo OS leaves behind | Empty `@appdata`, `@appconf`, `@apphome` and `@appmeta` folders for the app, and the `fygo-monitor` system user and group. Containers, network and images are removed. |
+| What Fygo OS leaves behind | Empty `@appdata`, `@appconf`, `@apphome` and `@appmeta` folders for the app, and the `nas-pulse` system user and group. Containers, network and images are removed. |
 | Wizard values at uninstall | Fygo OS also passes the stored install answers (`wizard_retention_days`, `wizard_container_metrics`, `wizard_grafana_password`) to the uninstall scripts. |
 | Clean install after a full delete (CLI) | Pass. New password accepted, `admin`/`admin` rejected, all three targets `up` with container metrics on. |
 

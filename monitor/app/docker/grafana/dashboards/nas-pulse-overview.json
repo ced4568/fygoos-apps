@@ -1,8 +1,8 @@
 {
-  "uid": "fygo-nas-overview",
-  "title": "Fygo NAS Overview",
+  "uid": "nas-pulse-overview",
+  "title": "NAS Pulse Overview",
   "tags": [
-    "fygo",
+    "nas-pulse",
     "nas"
   ],
   "timezone": "browser",
@@ -20,7 +20,7 @@
         "type": "query",
         "datasource": {
           "type": "prometheus",
-          "uid": "fygo-prometheus"
+          "uid": "nas-pulse-prometheus"
         },
         "query": {
           "query": "label_values(node_uname_info, instance)",
@@ -46,7 +46,7 @@
       },
       "options": {
         "mode": "html",
-        "content": "<div style=\"display:flex;align-items:baseline;gap:12px;padding:6px 2px;border-bottom:2px solid #1E59CD\"><span style=\"font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#F8FAFC\">Fygo Monitor</span><span style=\"font-size:13px;color:#94A3B8\">NAS health at a glance</span><span style=\"margin-left:auto;font-size:12px;color:#94A3B8\">by <span style=\"color:#5B8DEF;font-weight:600\">CDAA Tech</span></span></div>"
+        "content": "<div style=\"display:flex;align-items:baseline;gap:12px;padding:6px 2px;border-bottom:2px solid #1E59CD\"><span style=\"font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#F8FAFC\">NAS Pulse</span><span style=\"font-size:13px;color:#94A3B8\">NAS health at a glance</span><span style=\"margin-left:auto;font-size:12px;color:#94A3B8\">by <span style=\"color:#5B8DEF;font-weight:600\">CDAA Tech</span></span></div>"
       }
     },
     {
@@ -55,7 +55,7 @@
       "type": "stat",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -67,7 +67,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "time() - node_boot_time_seconds{instance=\"$instance\"}",
           "refId": "A",
@@ -117,7 +117,7 @@
       "type": "stat",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 5,
@@ -129,7 +129,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\",instance=\"$instance\"}[5m])))",
           "refId": "A",
@@ -188,7 +188,7 @@
       "type": "stat",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 10,
@@ -200,7 +200,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "100 * (1 - node_memory_MemAvailable_bytes{instance=\"$instance\"} / node_memory_MemTotal_bytes{instance=\"$instance\"})",
           "refId": "A",
@@ -259,7 +259,7 @@
       "type": "stat",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 15,
@@ -271,7 +271,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "max(100 * (1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"}))",
           "refId": "A",
@@ -330,7 +330,7 @@
       "type": "stat",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 20,
@@ -342,7 +342,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_load1{instance=\"$instance\"} / scalar(count(node_cpu_seconds_total{mode=\"idle\",instance=\"$instance\"}))",
           "refId": "A",
@@ -416,7 +416,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -428,7 +428,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "sum by (mode) (rate(node_cpu_seconds_total{mode!=\"idle\",instance=\"$instance\"}[5m])) / scalar(count(node_cpu_seconds_total{mode=\"idle\",instance=\"$instance\"}))",
           "refId": "A",
@@ -576,7 +576,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -588,7 +588,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_memory_MemTotal_bytes{instance=\"$instance\"} - node_memory_MemAvailable_bytes{instance=\"$instance\"}",
           "refId": "A",
@@ -597,7 +597,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_memory_Cached_bytes{instance=\"$instance\"}",
           "refId": "B",
@@ -606,7 +606,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_memory_MemTotal_bytes{instance=\"$instance\"}",
           "refId": "C",
@@ -725,7 +725,7 @@
       "type": "bargauge",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -737,7 +737,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "100 * (1 - node_filesystem_avail_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"} / node_filesystem_size_bytes{fstype!~\"tmpfs|overlay|squashfs\",instance=\"$instance\"})",
           "refId": "A",
@@ -785,7 +785,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -797,7 +797,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "rate(node_disk_read_bytes_total{instance=\"$instance\"}[5m])",
           "refId": "A",
@@ -806,7 +806,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "rate(node_disk_written_bytes_total{instance=\"$instance\"}[5m])",
           "refId": "B",
@@ -848,7 +848,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -860,7 +860,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "rate(node_disk_io_time_seconds_total{instance=\"$instance\"}[5m])",
           "refId": "A",
@@ -903,7 +903,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -915,7 +915,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_zfs_arc_size{instance=\"$instance\"}",
           "refId": "A",
@@ -924,7 +924,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "node_zfs_arc_c_max{instance=\"$instance\"}",
           "refId": "B",
@@ -1029,7 +1029,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -1041,7 +1041,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "rate(node_network_receive_bytes_total{device!~\"lo|veth.*|docker.*|br-.*\",instance=\"$instance\"}[5m])",
           "refId": "A",
@@ -1050,7 +1050,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "rate(node_network_transmit_bytes_total{device!~\"lo|veth.*|docker.*|br-.*\",instance=\"$instance\"}[5m])",
           "refId": "B",
@@ -1109,7 +1109,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 0,
@@ -1121,7 +1121,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name!=\"\"}[5m]))",
           "refId": "A",
@@ -1163,7 +1163,7 @@
       "type": "timeseries",
       "datasource": {
         "type": "prometheus",
-        "uid": "fygo-prometheus"
+        "uid": "nas-pulse-prometheus"
       },
       "gridPos": {
         "x": 12,
@@ -1175,7 +1175,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "fygo-prometheus"
+            "uid": "nas-pulse-prometheus"
           },
           "expr": "sum by (name) (container_memory_working_set_bytes{name!=\"\"})",
           "refId": "A",

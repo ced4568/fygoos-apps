@@ -4,7 +4,7 @@
     "items": [
       {
         "type": "tips",
-        "helpText": "Fygo Monitor opens Grafana with a ready-made NAS dashboard. Sign in as admin with the password you set here."
+        "helpText": "NAS Pulse opens Grafana with a ready-made NAS dashboard. Sign in as admin with the password you set here."
       },
       {
         "type": "password",

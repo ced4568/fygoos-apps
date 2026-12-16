@@ -1,12 +1,12 @@
 {
   ".url": {
-    "fygo-monitor.main": {
-      "title": "Fygo Monitor",
+    "nas-pulse.main": {
+      "title": "NAS Pulse",
       "icon": "images/icon_{0}.png",
       "type": "iframe",
       "protocol": "http",
       "port": "3300",
-      "url": "/d/fygo-nas-overview/fygo-nas-overview?kiosk",
+      "url": "/d/nas-pulse-overview/nas-pulse-overview?kiosk",
       "allUsers": false
     }
   }
